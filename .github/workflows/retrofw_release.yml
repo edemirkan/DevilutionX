@@ -1,11 +1,11 @@
 name: RetroFW Release Build
 
 on:
-  release:
-    types: [published]
-    paths-ignore:
-      - '*.md'
-      - 'docs/**'
+  # release:
+  #   types: [published]
+  #   paths-ignore:
+  #     - '*.md'
+  #     - 'docs/**'
   workflow_dispatch:
 
 concurrency:

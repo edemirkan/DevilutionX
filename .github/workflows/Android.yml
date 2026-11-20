@@ -1,18 +1,18 @@
 name: Android
 
 on:
-  push:
-    branches:
-      - master
-    paths-ignore:
-      - '*.md'
-      - 'docs/**'
-  pull_request:
-    types: [ opened, synchronize ]
-    paths-ignore:
-      - '*.md'
-      - 'docs/**'
-
+  # push:
+  #   branches:
+  #     - master
+  #   paths-ignore:
+  #     - '*.md'
+  #     - 'docs/**'
+  # pull_request:
+  #   types: [ opened, synchronize ]
+  #   paths-ignore:
+  #     - '*.md'
+  #     - 'docs/**'
+  workflow_dispatch:
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true

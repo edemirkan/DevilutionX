@@ -1,5 +1,8 @@
 name: Build source tarball
 
+permissions:
+  contents: write
+
 on:
   release:
     types: [published]
