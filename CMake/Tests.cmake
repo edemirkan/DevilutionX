@@ -26,6 +26,7 @@ set(tests
   assets_test
   automap_test
   cursor_test
+  custom_items_test
   dead_test
   diablo_test
   drlg_common_test
@@ -37,6 +38,7 @@ set(tests
   game_controls_test
   inv_test
   items_test
+  lua_events_test
   math_test
   missiles_test
   multi_logging_test
@@ -61,7 +63,13 @@ set(tests
   spell_ui_test
   char_panel_test
   game_menu_test
+  lua_game_api_test
 )
+# Virtual hotplug tests exercise SDL2's real device handles, not mocked input.
+if(NOT USE_SDL1 AND NOT USE_SDL3 AND SDL2_VERSION VERSION_GREATER_EQUAL "2.0.14")
+  list(APPEND tests controller_hotplug_test)
+endif()
+
 set(standalone_tests
   cl2_to_clx_test
   codec_test
